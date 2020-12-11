@@ -6,10 +6,13 @@ CE-1103: Algoritmos y Estructuras de Datos
 Profesor: Jose Isaac Ramirez
 
 Integrantes:
+
 Jose Antonio Retana Corrales 2020144743
 
 Mariana Navarro Jiménez 2020103902
+
 Ignacio Vargas Campos
+
 Marcelo Truque Montero 202426017
 
 Grupo: 2
