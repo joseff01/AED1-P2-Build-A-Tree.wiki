@@ -51,3 +51,18 @@ EL árbol B es una estructura jerárquica, que a diferencia de los descritos ant
 ## Descripción detallada de los algoritmos
 
 ## Lecciones Aprendidas
+- La comunicación mediante Sockets entre un lenguaje y otro al principio presentó una dificultas por la poca compresión acerca el tema que teníamos. Además la idea no era solo montar una comunicación entre las dos partes, sino hacerlo de manera elegante y versátil. Sin embargo fue una dificultad relativamente fácil, de sobrepasar, pues requirió investigación sobre el tema y su solución no presentó mayores complicaciones.
+
+- Otra dificultad se dio en la velocidad de envío de mensajes del servidor versus la velocidad de recepción de la interfaz. Esto, puesto que, el servidor de java estaba enviando mensajes más rápido de lo que Python era capaz de procesarlo, por lo que en ocasiones en vez de interpretar dos mensajes diferentes, los tomaba como uno comprimido. Su solución fue bastante sencilla, pues bastó con una pequeña pausa antes del envío del mensaje para que Pyhton tuviera el tiempo suficiente para leerlos e interpretarlos. 
+
+-La "conversión" de un árbol a un JSON fue una de las dificultades que más investigación llevó específicamente sobre la biblioteca Jackson la cuál era la encargada de comprimir un árbol en un archivo JSON. Después de un amplio estudio de la biblioteca antes mencionada, se implementaron algunas amenidades que da dicha biblioteca aportaba tales y como los tags, y se solucionó.
+
+- La interpretación de un archivo JSON, que contiene un árbol, para la generación de una representación gráfica de dicho árbol presentó dificultades. Generalmente en forma de errores donde no se colocaba bien un nodo, o la falta de nodos. Para la solución requirió una reestructuración y un replanteamiento amplio de cómo se iba a llevar al cabo el código. Después de tomar ciertas consideraciones se logró hacer un método efectivo que es capaz de plasmar gráficamente un árbol dado en nodos. 
+
+- De manera parecida a la solución anterior, entre las cosas aprendidas está el manejo de la eficiencia en la interfaz gráfica, pues es necesario un código corra con fluidez y para ello se requirió un estudio de pygame y algunas de las mejores prácticas con esta biblioteca.
+
+- Durante la creación del árbol B, hubieron dificultades menores con casos específicos donde se requería hacer más de una partición en una inserción, ya que dos hojas alcanzaban su orden. Esto fue fácilmente solucionado mediante un cambio de logística donde la partición no se hacía inmediata me en la inserción, sino que se creó un método encargado de comparar la hoja y el orden y hacer particiones de ser necesario. Además la actualización de la raíz cuando existe una partición sobre esta también requirió un método aparte.
+
+- El árbol AVL tuvo una pequeña dificultad, donde no se generaba de manera correcta. Se descubrió que esto se daba debido a un error en la administración de las alturas de cada nodo, por lo que se tuvo que independizar la altura del nodo de un árbol AVL (la cuál se inicializa en 1) de la altura que utilizaban los otros árboles y además revisar en las rotaciones que se estuviera haciendo una correcta actualización de las alturas de cada nodo.
+
+-El árbol Splay tuvo ciertas dificultades ya que en el caso de la rotación zig zig, no efectuaba la última rotación y por ende el nodo raíz no era el último nodo necesario. La solución de este problema requirió la depuración del código para cada caso de rotación (zig zig, zig zag zag zag...). Tras la depuración se encontró que la condición que se debía cumplir para efectuar la última rotación, tenía un problema de formulación, por lo que no se efectuaba la rotación necesaria para una correcta construcción del árbol.
