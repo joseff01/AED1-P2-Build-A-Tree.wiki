@@ -61,10 +61,27 @@ EL árbol B es una estructura jerárquica, que a diferencia de los descritos ant
 
 ## Descripción detallada de los algoritmos
 
+1. Cliente (Python):
+
+* Menú:
+* Gameplay:
+* Player:
+
+2. Server (Java):
+
+*  Main: Es la clase inicial del servidor, el cual se encarga de de realizar las configuraciones iniciales de sockets, como los es crear el BufferedReader y el PrintWriter para que se reciban y envíen mensajes. Este espera a que el cliente lo llame para empezar el juego y crear una instancia del **ChallengeSelectionAlgorithm** 
+
+* ChallengeSelectionAlgorithm: Es la clase principal del servidor, es el que se encarga de crear y mandar la información de los challenges y los nodos al cliente. Este crea instancias de **Timer** y **ListeningAlgorithm** para gestionar los timers y para escuchar al cliente, respectivamente. También es el que almacena los árboles de cada jugador, por lo que utiliza las clases hijas de la clase abstracta _Tree._
+
+* ListeningAlgorithm: Este se encarga de escuchar al cliente, esperando a que le mande los nodos recolectados por los jugadores para que se actualicen o eliminen y que se verifique si se completa el challenge activo, para que llame a **ChallengeSelectionAlgorithm**, cree un nuevo challenge, mande un mensaje de subir puntos al cleinte y que se reseteen los árboles, así como modificar a **Timer** para que se reinicie el timer del challenge.
+
+* Timer: Se encarga de mandar al cliente los mensajes del timer del juego y del challenge actual. Si el tiempo de challenge se acaba, este llama a **ChallengeSelectionAlgorithm** para que cree un nuevo challenge y resetee los árboles. Este también se encarga de que se termine el juego al terminar el tiempo de juego.
+
+
 ## Lecciones Aprendidas
 - La comunicación mediante Sockets entre un lenguaje y otro al principio presentó una dificultas por la poca compresión acerca el tema que teníamos. Además la idea no era solo montar una comunicación entre las dos partes, sino hacerlo de manera elegante y versátil. Sin embargo fue una dificultad relativamente fácil, de sobrepasar, pues requirió investigación sobre el tema y su solución no presentó mayores complicaciones.
 
-- Otra dificultad se dio en la velocidad de envío de mensajes del servidor versus la velocidad de recepción de la interfaz. Esto, puesto que, el servidor de java estaba enviando mensajes más rápido de lo que Python era capaz de procesarlo, por lo que en ocasiones en vez de interpretar dos mensajes diferentes, los tomaba como uno comprimido. Su solución fue bastante sencilla, pues bastó con una pequeña pausa antes del envío del mensaje para que Pyhton tuviera el tiempo suficiente para leerlos e interpretarlos. 
+- Otra dificultad se dio en la velocidad de envío de mensajes del servidor versus la velocidad de recepción de la interfaz. Esto, puesto que, el servidor de java estaba enviando mensajes más rápido de lo que Python era capaz de procesarlo, por lo que en ocasiones en vez de interpretar dos mensajes diferentes, los tomaba como uno comprimido. Su solución fue bastante sencilla, pues bastó con una pequeña pausa antes del envío del mensaje para que Python tuviera el tiempo suficiente para leerlos e interpretarlos. 
 
 - La "conversión" de un árbol a un JSON fue una de las dificultades que más investigación llevó específicamente sobre la biblioteca Jackson la cuál era la encargada de comprimir un árbol en un archivo JSON. Después de un amplio estudio de la biblioteca antes mencionada, se implementaron algunas amenidades que da dicha biblioteca aportaba tales y como los tags, y se solucionó.
 
