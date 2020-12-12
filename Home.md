@@ -67,9 +67,11 @@ EL árbol B es una estructura jerárquica, que a diferencia de los descritos ant
 
 1. Cliente (Python):
 
-* Menú:
-* Gameplay:
-* Player:
+* Menú: Es la clase inicial de python, esta se encarga de conectar el cliente con el el servidor y crea una instancia de Gameplay. Mediante esta clase se crean botones que le permiten al jugador iniciar el juego y escoger la cantidad de jugadores que van a participar en el juego. 
+ 
+* Gameplay: Es la clase principal del juego. Esta clase crea diferentes intancias de la cantidad de jugadores escogidas y envia informacion a las clases Node y PowerUps para verificar que el jugador colisiona con los nodos o poderes, los cuales alteran lso resultados del juego. Ademas, establece los controles con los que se mueven los jugadores y establece la imagen del fondo de la ventana. Por medio de esta se crean las instancias **messageJson** donde el jugador recive los mensajes enviados por el servidor. Ademas, crea una instancia de **recieveMessageThread**, el cual, por medio de un nuevo thread, le envia los mensajes al servidor.
+ 
+* Player: Esta se encarga de crear las diversas instancias del jugador y le otroga las caracteristicas principales al personaje. Esta clase contiene los metodos relacionados con el jugador, los cuales le permiten moverse, saltar y verificar las colisiones con otras plataformas y otros jugadores. A travez de los diversos flags que pertenecen a los atributos de la clase,  se le asignan los poderes a los jugadores.
 
 2. Server (Java):
 
