@@ -37,14 +37,14 @@ Los nodos de cada árbol caerán de manera aleatoria por el mapa y además cuent
 3. Air-Jump: Si el jugador cae por el precipicio y activa este poder, puede saltar muy alto desde el aire y salvarse de la caída
 
 ## Diagrama de Clases
-* Python:
+* Cliente (Python):
 ***
 ![](https://cdn.discordapp.com/attachments/685192648839004220/787121573764136960/BuildATree.png)
 ***
 
-* java:
+* Server (Java):
 ***
-![](https://cdn.discordapp.com/attachments/685192648839004220/787121943173791754/Build_Tree_Diagram.png)
+![](https://cdn.discordapp.com/attachments/685192648839004220/787122407449296896/Build_Tree_Diagram_2.png)
 ***
 
 ## Descripción de las estructuras de datos desarrolladas
