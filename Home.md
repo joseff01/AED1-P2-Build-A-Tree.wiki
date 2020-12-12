@@ -22,6 +22,10 @@ Grupo: 2
 
 11 Diciembre 2020
 
+##Azure Devops
+
+[Planificación y Administración del proyecto](https://dev.azure.com/JoseAntonioInc/AED1-P2-Build-A-Tree/_workitems/recentlyupdated/)
+ 
 ## Descripción del problema
 
 Se debe  desarrollar un juego al estilo de Super Smash Bros que tendrá una modalidad 4v4. Cada jugador tiene un puntaje y un árbol asociado a sí mismo, para ganar puntos se deben completar los retos estipulados por el juego, los cuales tratan de construir un árbol de un tipo y altura establecido por el reto. El jugador cuenta con tiempo limitado para completar el reto, y en caso de que no se cumpla con el objetico, gana los puntos el jugador que haya estado más cerca de ello. El juego tiene dos cronómetros, uno mide el tiempo restante para completar el reto en pantalla, y el otro muestra el tiempo restante para la finalización del juego, una vez terminado este último tiempo, se hace un conteo de la cantidad de puntos para determinar un ganador. Existen cuatro posibles árboles que pueden construitir: 
@@ -94,3 +98,4 @@ EL árbol B es una estructura jerárquica, que a diferencia de los descritos ant
 - El árbol AVL tuvo una pequeña dificultad, donde no se generaba de manera correcta. Se descubrió que esto se daba debido a un error en la administración de las alturas de cada nodo, por lo que se tuvo que independizar la altura del nodo de un árbol AVL (la cuál se inicializa en 1) de la altura que utilizaban los otros árboles y además revisar en las rotaciones que se estuviera haciendo una correcta actualización de las alturas de cada nodo.
 
 - El árbol Splay tuvo ciertas dificultades ya que en el caso de la rotación zig zig, no efectuaba la última rotación y por ende el nodo raíz no era el último nodo necesario. La solución de este problema requirió la depuración del código para cada caso de rotación (zig zig, zig zag zag zag...). Tras la depuración se encontró que la condición que se debía cumplir para efectuar la última rotación, tenía un problema de formulación, por lo que no se efectuaba la rotación necesaria para una correcta construcción del árbol.
+
