@@ -39,12 +39,12 @@ Los nodos de cada árbol caerán de manera aleatoria por el mapa y además cuent
 ## Diagrama de Clases
 * Cliente (Python):
 ***
-![](https://cdn.discordapp.com/attachments/685192648839004220/787121573764136960/BuildATree.png)
+![](https://cdn.discordapp.com/attachments/685192648839004220/787122407449296896/Build_Tree_Diagram_2.png)
 ***
 
 * Server (Java):
 ***
-![](https://cdn.discordapp.com/attachments/685192648839004220/787122407449296896/Build_Tree_Diagram_2.png)
+![](https://cdn.discordapp.com/attachments/685192648839004220/787122210501689394/Build_Tree_Diagram_1.png)
 ***
 
 ## Descripción de las estructuras de datos desarrolladas
