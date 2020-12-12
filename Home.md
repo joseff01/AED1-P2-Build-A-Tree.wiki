@@ -1,3 +1,6 @@
+***
+![](https://i.imgur.com/9NtsTNP.png)
+***
 # Proyecto#2 
 Ingeniería en Computadores
 
