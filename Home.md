@@ -41,7 +41,6 @@ Los nodos de cada árbol caerán de manera aleatoria por el mapa y además cuent
 ***
 ![](https://cdn.discordapp.com/attachments/685192648839004220/787122407449296896/Build_Tree_Diagram_2.png)
 ***
-
 * Server (Java):
 ***
 ![](https://cdn.discordapp.com/attachments/685192648839004220/787121943173791754/Build_Tree_Diagram.png)
